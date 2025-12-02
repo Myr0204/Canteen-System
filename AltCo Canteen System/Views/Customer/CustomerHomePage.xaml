@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AltCo_Canteen_System.Views.Customer"
+             x:Class="AltCo_Canteen_System.Views.Customer.CustomerHomePage"
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <!-- Main Content -->
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <!-- Top Bar -->
+            <Grid Grid.Row="0" BackgroundColor="#FDB91A" Padding="15,40,15,15">
+                <HorizontalStackLayout Spacing="10">
+                    <!-- Search Bar -->
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="20" 
+                           Padding="10,5" 
+                           HorizontalOptions="FillAndExpand">
+                        <HorizontalStackLayout Spacing="5">
+                            <Image Source="search_icon.png" 
+                                   HeightRequest="20" 
+                                   WidthRequest="20"/>
+                            <Entry x:Name="SearchEntry"
+                                   Placeholder="Search" 
+                                   BackgroundColor="Transparent"
+                                   VerticalOptions="Center"
+                                   WidthRequest="180"
+                                   TextChanged="OnSearchTextChanged"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+
+                    <!-- Cart Icon -->
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="20" 
+                           Padding="8"
+                           WidthRequest="40"
+                           HeightRequest="40">
+                        <Grid>
+                            <Image Source="cart_icon.png" 
+                                   HeightRequest="24" 
+                                   WidthRequest="24">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCartClicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                            <!-- Cart Badge -->
+                            <Frame x:Name="CartBadge"
+                                   BackgroundColor="#DC3545"
+                                   CornerRadius="8"
+                                   Padding="0"
+                                   HeightRequest="16"
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Start"
+                                   Margin="0,-5,-5,0"
+                                   IsVisible="False">
+                                <Label x:Name="CartBadgeLabel"
+                                       Text="0"
+                                       FontSize="10"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Notification Bell -->
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="20" 
+                           Padding="8"
+                           WidthRequest="40"
+                           HeightRequest="40">
+                        <Grid>
+                            <Image Source="notification_icon.png" 
+                                   HeightRequest="24" 
+                                   WidthRequest="24">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnNotificationClicked"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+                            <!-- Notification Badge -->
+                            <Frame x:Name="NotificationBadge"
+                                   BackgroundColor="#DC3545"
+                                   CornerRadius="8"
+                                   Padding="0"
+                                   HeightRequest="16"
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Start"
+                                   Margin="0,-5,-5,0"
+                                   IsVisible="False">
+                                <Label x:Name="NotificationBadgeLabel"
+                                       Text="0"
+                                       FontSize="10"
+                                       TextColor="White"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Profile Icon -->
+                    <Frame BackgroundColor="White" 
+                           CornerRadius="20" 
+                           Padding="8"
+                           WidthRequest="40"
+                           HeightRequest="40">
+                        <Image Source="profile_icon.png" 
+                               HeightRequest="24" 
+                               WidthRequest="24">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnProfileClicked"/>
+                            </Image.GestureRecognizers>
+                        </Image>
+                    </Frame>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- Greeting Section -->
+            <VerticalStackLayout Grid.Row="1" BackgroundColor="#FDB91A" Padding="20,10,20,15">
+                <Label Text="Good Morning!" 
+                       x:Name="GreetingLabel"
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+                <Label Text="Rise and Shine! It's Breakfast Time" 
+                       x:Name="SubGreetingLabel"
+                       FontSize="14"
+                       TextColor="#FFF8DC"/>
+            </VerticalStackLayout>
+
+            <!-- Tabbed Content Area -->
+            <Grid Grid.Row="2" x:Name="ContentArea">
+                <!-- Home View (default) -->
+                <ScrollView x:Name="HomeContent" IsVisible="True">
+                    <VerticalStackLayout Spacing="15" Padding="15">
+
+                        <!-- Categories -->
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout Spacing="15" Padding="5">
+                                <Frame CornerRadius="40" 
+                                       Padding="0" 
+                                       HeightRequest="80" 
+                                       WidthRequest="80"
+                                       HasShadow="True">
+                                    <Grid>
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnRiceMealsClicked"/>
+                                        </Grid.GestureRecognizers>
+                                        <BoxView Color="#FDB91A" Opacity="0.3"/>
+                                        <Image Source="rice_icon.png" 
+                                               HeightRequest="30" 
+                                               WidthRequest="30"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               Margin="0,-15,0,0"/>
+                                        <Label Text="RICE&#x0a;MEALS" 
+                                               FontSize="10" 
+                                               FontAttributes="Bold"
+                                               TextColor="Black"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center"
+                                               HorizontalTextAlignment="Center"
+                                               Margin="0,20,0,0"/>
+                                    </Grid>
+                                </Frame>
+
+                                <Frame CornerRadius="40" 
+                                       Padding="0" 
+                                       HeightRequest="80" 
+                                       WidthRequest="80"
+                                       HasShadow="True">
+                                    <Grid>
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnSnacksClicked"/>
+                                        </Grid.GestureRecognizers>
+                                        <BoxView Color="#FDB91A" Opacity="0.3"/>
+                                        <Image Source="snacks_icon.png" 
+                                               HeightRequest="30" 
+                                               WidthRequest="30"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               Margin="0,-15,0,0"/>
+                                        <Label Text="SNACKS" 
+                                               FontSize="10" 
+                                               FontAttributes="Bold"
+                                               TextColor="Black"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center"
+                                               Margin="0,20,0,0"/>
+                                    </Grid>
+                                </Frame>
+
+                                <Frame CornerRadius="40" 
+                                       Padding="0" 
+                                       HeightRequest="80" 
+                                       WidthRequest="80"
+                                       HasShadow="True">
+                                    <Grid>
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnBeveragesClicked"/>
+                                        </Grid.GestureRecognizers>
+                                        <BoxView Color="#FDB91A" Opacity="0.3"/>
+                                        <Image Source="beverages_icon.png" 
+                                               HeightRequest="30" 
+                                               WidthRequest="30"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               Margin="0,-15,0,0"/>
+                                        <Label Text="BEVERAGES" 
+                                               FontSize="10" 
+                                               FontAttributes="Bold"
+                                               TextColor="Black"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center"
+                                               Margin="0,20,0,0"/>
+                                    </Grid>
+                                </Frame>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+
+                        <!-- Store List Header -->
+                        <Label Text="Stores" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               Margin="0,10,0,0"/>
+
+                        <!-- Stores Collection -->
+                        <CollectionView x:Name="StoresCollectionView" 
+                                        SelectionMode="None"
+                                        ItemsLayout="VerticalList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame Margin="0,5" 
+                                           Padding="0" 
+                                           CornerRadius="15" 
+                                           HasShadow="True"
+                                           BackgroundColor="White">
+                                        <Grid ColumnDefinitions="150,*" RowDefinitions="150">
+                                            <!-- Store Image -->
+                                            <Image Grid.Column="0" 
+                                                   Source="{Binding StoreImagePath}" 
+                                                   Aspect="AspectFill">
+                                                <Image.Clip>
+                                                    <RoundRectangleGeometry Rect="0,0,150,150" 
+                                                                            CornerRadius="15,0,0,15"/>
+                                                </Image.Clip>
+                                            </Image>
+
+                                            <!-- Store Info -->
+                                            <VerticalStackLayout Grid.Column="1" 
+                                                                Padding="15" 
+                                                                Spacing="5"
+                                                                VerticalOptions="Center">
+                                                <Label Text="{Binding StoreName}" 
+                                                       FontSize="20" 
+                                                       FontAttributes="Bold"
+                                                       TextColor="#006837"/>
+                                                <Label Text="{Binding Categories}" 
+                                                       FontSize="12" 
+                                                       TextColor="Gray"
+                                                       LineBreakMode="TailTruncation"/>
+                                                <Button Text="ORDER NOW" 
+                                                        BackgroundColor="#006837"
+                                                        TextColor="White"
+                                                        FontSize="12"
+                                                        FontAttributes="Bold"
+                                                        CornerRadius="15"
+                                                        HeightRequest="35"
+                                                        Margin="0,10,0,0"
+                                                        CommandParameter="{Binding Id}"
+                                                        Clicked="OnOrderNowClicked"/>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Food View -->
+                <ScrollView x:Name="FoodContent" IsVisible="False">
+                    <VerticalStackLayout Padding="15" Spacing="12">
+                        <Label Text="Recommendations" FontSize="20" FontAttributes="Bold"/>
+                        <CollectionView x:Name="FoodCollectionView" ItemsLayout="VerticalList" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame CornerRadius="12" Padding="10" BackgroundColor="White" HasShadow="True" Margin="0,5">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                            <Image Source="{Binding ImagePath}" HeightRequest="70" WidthRequest="70" Aspect="AspectFill"/>
+                                            <VerticalStackLayout Spacing="4">
+                                                <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                                                <Label Text="{Binding Price, StringFormat='PHP {0:F2}'}" TextColor="#006837"/>
+                                            </VerticalStackLayout>
+                                            <Button Text="Checkout" BackgroundColor="#006837" TextColor="White" CornerRadius="12" HeightRequest="30" CommandParameter="{Binding}" Clicked="OnCheckoutSingleClicked"/>
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- Favorites View -->
+                <ScrollView x:Name="FavoritesContent" IsVisible="False">
+                    <VerticalStackLayout Padding="15" Spacing="12" HorizontalOptions="FillAndExpand">
+                        <Label Text="Favorites" FontSize="20" FontAttributes="Bold"/>
+                        <VerticalStackLayout x:Name="FavoritesEmpty" IsVisible="True" VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand">
+                            <Image Source="empty_orders.png" HeightRequest="120" HorizontalOptions="Center"/>
+                            <Label Text="No favorites yet" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Tap the heart on items to add them here" FontSize="12" TextColor="Gray" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <CollectionView x:Name="FavoritesCollectionView" IsVisible="False" SelectionMode="None">
+                            <!-- Favorite items will be populated at runtime -->
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </Grid>
+
+            <!-- Bottom Navigation -->
+            <Grid Grid.Row="3" BackgroundColor="#006837" HeightRequest="60" ColumnDefinitions="*,*,*,*">
+                <VerticalStackLayout x:Name="TabHome" Grid.Column="0" 
+                                    Spacing="2" 
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTabHomeClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image x:Name="TabHomeIcon" Source="home_icon_white.png" HeightRequest="25"/>
+                    <Label x:Name="TabHomeLabel" Text="Home" FontSize="10" TextColor="White"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="TabFood" Grid.Column="1" 
+                                    Spacing="2" 
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTabFoodClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image x:Name="TabFoodIcon" Source="food_icon_white.png" HeightRequest="25"/>
+                    <Label x:Name="TabFoodLabel" Text="Food" FontSize="10" TextColor="#90EE90"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="TabFavorites" Grid.Column="2" 
+                                    Spacing="2" 
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTabFavoritesClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image x:Name="TabFavoritesIcon" Source="favorite_icon_white.png" HeightRequest="25"/>
+                    <Label x:Name="TabFavoritesLabel" Text="Favorites" FontSize="10" TextColor="#90EE90"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="TabOrders" Grid.Column="3" 
+                                    Spacing="2" 
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTabOrdersClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+                    <Image x:Name="TabOrdersIcon" Source="receipt_icon_white.png" HeightRequest="25"/>
+                    <Label x:Name="TabOrdersLabel" Text="Orders" FontSize="10" TextColor="#90EE90"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+
+        <!-- Profile Sidebar (Initially Hidden) -->
+        <Grid x:Name="SidebarOverlay" 
+              BackgroundColor="Black" 
+              Opacity="0.5" 
+              IsVisible="False">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnOverlayTapped"/>
+            </Grid.GestureRecognizers>
+        </Grid>
+
+        <Frame x:Name="ProfileSidebar"
+               BackgroundColor="#006837"
+               WidthRequest="280"
+               HorizontalOptions="Start"
+               TranslationX="-280"
+               Padding="0">
+            <local:CustomerProfileSidebar x:Name="SidebarContent"/>
+        </Frame>
+    </Grid>
+</ContentPage>

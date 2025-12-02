@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Concessionaire.AddMenuItemPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Add Menu" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="30" Spacing="15">
+
+                <!-- Image Picker -->
+                <Frame Padding="0" 
+                       CornerRadius="15" 
+                       HeightRequest="150" 
+                       WidthRequest="150"
+                       HorizontalOptions="Center"
+                       BackgroundColor="#E0E0E0">
+                    <Grid>
+                        <Image x:Name="MenuImage" 
+                               Source="placeholder.png" 
+                               Aspect="AspectFill"/>
+                        <Button Text="Add image" 
+                                BackgroundColor="#006837"
+                                TextColor="White"
+                                FontSize="12"
+                                CornerRadius="10"
+                                HeightRequest="30"
+                                WidthRequest="100"
+                                VerticalOptions="End"
+                                HorizontalOptions="Center"
+                                Margin="0,0,0,10"
+                                Clicked="OnSelectImageClicked"/>
+                    </Grid>
+                </Frame>
+
+                <Label Text="Menu Name:" FontAttributes="Bold"/>
+                <Entry x:Name="MenuNameEntry" 
+                       Placeholder="Enter menu name"
+                       BackgroundColor="#F5F5F5"/>
+
+                <Label Text="PRICE:" FontAttributes="Bold"/>
+                <Entry x:Name="PriceEntry" 
+                       Placeholder="PHP__"
+                       Keyboard="Numeric"
+                       BackgroundColor="#F5F5F5"/>
+
+                <Label Text="Quantity Available:" FontAttributes="Bold"/>
+                <Entry x:Name="QuantityEntry" 
+                       Placeholder="__ pcs"
+                       Keyboard="Numeric"
+                       BackgroundColor="#F5F5F5"/>
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Available" 
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
+                    <Switch x:Name="AvailableSwitch" 
+                           OnColor="#006837"
+                           IsToggled="True"/>
+                </HorizontalStackLayout>
+
+                <Button Text="Save" 
+                        BackgroundColor="#006837"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        Margin="0,20,0,0"
+                        Clicked="OnSaveClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

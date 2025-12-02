@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 x:Class="AltCo_Canteen_System.Views.Customer.PaymentPage"
+                 BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                        FontSize="24"
+                        BackgroundColor="Transparent"
+                        TextColor="#006837"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="10,0,0,0"
+                        Clicked="OnBackClicked"/>
+
+            <Label Text="Payment" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Payment Methods -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Cash Section -->
+                <Frame BackgroundColor="#FECACA" 
+                           Padding="10,5"
+                           CornerRadius="20"
+                           HasShadow="False"
+                           HorizontalOptions="Start">
+                    <Label Text="Cash" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#991B1B"/>
+                </Frame>
+
+                <Frame Padding="15" 
+                           CornerRadius="15"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Image Grid.Column="0" 
+                                   Source="cash_icon.png" 
+                                   HeightRequest="40" 
+                                   WidthRequest="40"/>
+                        <Label Grid.Column="1" 
+                                   Text="Cash" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        <Button Grid.Column="2" 
+                                    Text="Select" 
+                                    BackgroundColor="#006837"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    CornerRadius="20"
+                                    HeightRequest="40"
+                                    WidthRequest="100"
+                                    Clicked="OnPaymentMethodSelected"
+                                    CommandParameter="Cash"/>
+                    </Grid>
+                </Frame>
+
+                <!-- E-Wallet Section -->
+                <Frame BackgroundColor="#FECACA" 
+                           Padding="10,5"
+                           CornerRadius="20"
+                           HasShadow="False"
+                           HorizontalOptions="Start"
+                           Margin="0,20,0,0">
+                    <Label Text="E-Wallet" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#991B1B"/>
+                </Frame>
+
+                <!-- GCash -->
+                <Frame Padding="15" 
+                           CornerRadius="15"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Image Grid.Column="0" 
+                                   Source="gcash_icon.png" 
+                                   HeightRequest="40" 
+                                   WidthRequest="40"/>
+                        <Label Grid.Column="1" 
+                                   Text="G-Cash" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        <Button Grid.Column="2" 
+                                    Text="Select" 
+                                    BackgroundColor="#006837"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    CornerRadius="20"
+                                    HeightRequest="40"
+                                    WidthRequest="100"
+                                    Clicked="OnPaymentMethodSelected"
+                                    CommandParameter="GCash"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Paymaya -->
+                <Frame Padding="15" 
+                           CornerRadius="15"
+                           BorderColor="#E0E0E0"
+                           HasShadow="True">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Image Grid.Column="0" 
+                                   Source="paymaya_icon.png" 
+                                   HeightRequest="40" 
+                                   WidthRequest="40"/>
+                        <Label Grid.Column="1" 
+                                   Text="Paymaya" 
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        <Button Grid.Column="2" 
+                                    Text="Select" 
+                                    BackgroundColor="#006837"
+                                    TextColor="White"
+                                    FontSize="14"
+                                    CornerRadius="20"
+                                    HeightRequest="40"
+                                    WidthRequest="100"
+                                    Clicked="OnPaymentMethodSelected"
+                                    CommandParameter="Maya"/>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="2" BackgroundColor="#006837" HeightRequest="60" ColumnDefinitions="*,*,*,*">
+            <Image Grid.Column="0" Source="home_icon.png" HeightRequest="30"/>
+            <Image Grid.Column="1" Source="food_icon.png" HeightRequest="30"/>
+            <Image Grid.Column="2" Source="favorite_icon.png" HeightRequest="30"/>
+            <Image Grid.Column="3" Source="receipt_icon.png" HeightRequest="30"/>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.CheckoutSummaryPage"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="Cart" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Order Details -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <!-- Order Number -->
+                <Label x:Name="OrderNumberLabel"
+                       Text="Order No. 0054752" 
+                       FontSize="18" 
+                       FontAttributes="Bold"
+                       Margin="0,10,0,15"/>
+
+                <!-- Cart Items -->
+                <CollectionView x:Name="OrderItemsCollectionView" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="100,*,Auto" 
+                                  Margin="0,5"
+                                  ColumnSpacing="15">
+
+                                <!-- Image -->
+                                <Frame Grid.Column="0"
+                                       Padding="0" 
+                                       CornerRadius="15"
+                                       HeightRequest="80"
+                                       WidthRequest="80">
+                                    <Image Source="{Binding ImagePath}" 
+                                           Aspect="AspectFill"/>
+                                </Frame>
+
+                                <!-- Name and Price -->
+                                <VerticalStackLayout Grid.Column="1" 
+                                                    VerticalOptions="Center"
+                                                    Spacing="5">
+                                    <Label Text="{Binding Name}" 
+                                           FontAttributes="Bold" 
+                                           FontSize="16"/>
+                                    <Label Text="{Binding Price, StringFormat='{0:F2}'}" 
+                                           FontSize="14"
+                                           TextColor="#006837"/>
+                                </VerticalStackLayout>
+
+                                <!-- Quantity Stepper -->
+                                <HorizontalStackLayout Grid.Column="2" 
+                                                      VerticalOptions="Center"
+                                                      Spacing="10">
+                                    <Button Text="-" 
+                                            BackgroundColor="#E0E0E0"
+                                            TextColor="Black"
+                                            FontSize="18"
+                                            CornerRadius="8"
+                                            HeightRequest="35"
+                                            WidthRequest="35"
+                                            Clicked="OnDecreaseQuantity"
+                                            CommandParameter="{Binding}"/>
+                                    <Label Text="{Binding Quantity}" 
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center"
+                                           WidthRequest="20"
+                                           HorizontalTextAlignment="Center"/>
+                                    <Button Text="+" 
+                                            BackgroundColor="#E0E0E0"
+                                            TextColor="Black"
+                                            FontSize="18"
+                                            CornerRadius="8"
+                                            HeightRequest="35"
+                                            WidthRequest="35"
+                                            Clicked="OnIncreaseQuantity"
+                                            CommandParameter="{Binding}"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Summary Section -->
+        <VerticalStackLayout Grid.Row="2" 
+                            Padding="20,15"
+                            Spacing="10">
+
+            <BoxView HeightRequest="1" Color="#E0E0E0"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="Subtotal" FontSize="16"/>
+                <Label Grid.Column="1" 
+                       x:Name="SubtotalLabel"
+                       Text="130.00" 
+                       FontSize="16"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="Utensils" FontSize="16"/>
+                <Label Grid.Column="1" Text="0.00" FontSize="16"/>
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="#E0E0E0"/>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" 
+                       Text="Total" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
+                <Label Grid.Column="1" 
+                       x:Name="TotalLabel"
+                       Text="130.00" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
+            </Grid>
+
+            <!-- Order Now Button -->
+            <Button Text="Order Now" 
+                    BackgroundColor="#006837"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="25"
+                    Margin="0,15,0,10"
+                    Clicked="OnOrderNowClicked"/>
+        </VerticalStackLayout>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="3" BackgroundColor="#006837" HeightRequest="60" ColumnDefinitions="*,*,*,*">
+            <Image Grid.Column="0" Source="home_icon.png" HeightRequest="30"/>
+            <Image Grid.Column="1" Source="food_icon.png" HeightRequest="30"/>
+            <Image Grid.Column="2" Source="favorite_icon.png" HeightRequest="30"/>
+            <Image Grid.Column="3" Source="receipt_icon.png" HeightRequest="30"/>
+        </Grid>
+    </Grid>
+</ContentPage>

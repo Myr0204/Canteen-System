@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AltCo_Canteen_System.Views.Customer.MyOrdersPage"
+             BackgroundColor="White"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" BackgroundColor="#FDB91A" HeightRequest="80" Padding="0,30,0,0">
+            <Button Text="&lt;" 
+                    FontSize="24"
+                    BackgroundColor="Transparent"
+                    TextColor="#006837"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    Clicked="OnBackClicked"/>
+
+            <Label Text="My Orders" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Tabs -->
+        <HorizontalStackLayout Grid.Row="1" 
+                              Padding="15,10" 
+                              Spacing="10" 
+                              HorizontalOptions="Center"
+                              BackgroundColor="White">
+            <Button x:Name="ActiveTabButton"
+                    Text="Active" 
+                    BackgroundColor="#006837"
+                    TextColor="White"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="15"
+                    Padding="20,8"
+                    Clicked="OnActiveTabClicked"/>
+            <Button x:Name="CompletedTabButton"
+                    Text="Completed" 
+                    BackgroundColor="White"
+                    TextColor="#006837"
+                    FontSize="14"
+                    BorderColor="#006837"
+                    BorderWidth="1"
+                    CornerRadius="15"
+                    Padding="20,8"
+                    Clicked="OnCompletedTabClicked"/>
+            <Button x:Name="CancelledTabButton"
+                    Text="Cancelled" 
+                    BackgroundColor="White"
+                    TextColor="#006837"
+                    FontSize="14"
+                    BorderColor="#006837"
+                    BorderWidth="1"
+                    CornerRadius="15"
+                    Padding="20,8"
+                    Clicked="OnCancelledTabClicked"/>
+        </HorizontalStackLayout>
+
+        <!-- Orders List -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="15" Spacing="10">
+                <!-- Empty State -->
+                <VerticalStackLayout x:Name="EmptyStateView" 
+                                    Spacing="15" 
+                                    Padding="20"
+                                    IsVisible="False"
+                                    VerticalOptions="CenterAndExpand">
+                    <Image Source="empty_orders.png" 
+                           HeightRequest="120"
+                           HorizontalOptions="Center"/>
+                    <Label Text="No orders yet" 
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                    <Label x:Name="EmptyStateMessage"
+                           Text="Start ordering to see your orders here" 
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Orders Collection -->
+                <CollectionView x:Name="OrdersCollectionView" 
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Margin="0,5" 
+                                   Padding="15" 
+                                   CornerRadius="15"
+                                   BackgroundColor="White"
+                                   HasShadow="True">
+                                <Grid ColumnDefinitions="100,*" RowDefinitions="Auto,Auto,Auto">
+                                    <!-- Food Image -->
+                                    <Frame Grid.Row="0" Grid.RowSpan="3" Grid.Column="0" 
+                                           Padding="0" 
+                                           CornerRadius="10"
+                                           HeightRequest="90"
+                                           WidthRequest="90">
+                                        <Image Source="{Binding ImagePath}" 
+                                               Aspect="AspectFill"/>
+                                    </Frame>
+
+                                    <!-- Order Details -->
+                                    <VerticalStackLayout Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" 
+                                                        Padding="10,0" 
+                                                        Spacing="5">
+                                        <Label Text="{Binding MenuItemName}" 
+                                               FontAttributes="Bold" 
+                                               FontSize="16"
+                                               TextColor="#006837"/>
+                                        <Label Text="{Binding OrderDate, StringFormat='{0:dd MMM yyyy, hh:mm tt}'}" 
+                                               FontSize="12" 
+                                               TextColor="Gray"/>
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Label Text="{Binding TotalAmount, StringFormat='PHP {0:F2}'}" 
+                                                   FontAttributes="Bold" 
+                                                   TextColor="#006837"
+                                                   FontSize="14"/>
+                                            <Label Text="{Binding Quantity, StringFormat='{0} order'}" 
+                                                   FontSize="12" 
+                                                   TextColor="Gray"
+                                                   VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <!-- Status/Actions -->
+                                    <HorizontalStackLayout Grid.Row="2" Grid.Column="1"
+                                                          Padding="10,5,0,0"
+                                                          Spacing="10">
+                                        <!-- For Active Orders -->
+                                        <Label Text="{Binding StatusText}" 
+                                               FontSize="12"
+                                               TextColor="{Binding StatusColor}"
+                                               FontAttributes="Bold"
+                                               IsVisible="{Binding IsActive}"
+                                               VerticalOptions="Center"/>
+
+                                        <!-- For Completed Orders -->
+                                        <Button Text="Order Again" 
+                                                BackgroundColor="#006837"
+                                                TextColor="White"
+                                                FontSize="12"
+                                                CornerRadius="10"
+                                                Padding="15,5"
+                                                IsVisible="{Binding IsCompleted}"
+                                                Clicked="OnOrderAgainClicked"
+                                                CommandParameter="{Binding}"/>
+
+                                        <!-- For Cancelled Orders -->
+                                        <HorizontalStackLayout Spacing="5" 
+                                                              IsVisible="{Binding IsCancelled}">
+                                            <Image Source="cancel_icon.png" 
+                                                   HeightRequest="15" 
+                                                   WidthRequest="15"/>
+                                            <Label Text="Order Cancelled" 
+                                                   FontSize="12"
+                                                   TextColor="Red"
+                                                   VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Navigation -->
+        <Grid Grid.Row="3" BackgroundColor="#006837" HeightRequest="60" ColumnDefinitions="*,*,*,*">
+            <VerticalStackLayout Grid.Column="0" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                </VerticalStackLayout.GestureRecognizers>
+                <Image Source="home_icon_white.png" HeightRequest="25"/>
+                <Label Text="Home" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="food_icon_white.png" HeightRequest="25"/>
+                <Label Text="Food" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="favorite_icon_white.png" HeightRequest="25"/>
+                <Label Text="Favorites" FontSize="10" TextColor="#90EE90"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="3" 
+                                Spacing="2" 
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center">
+                <Image Source="receipt_icon_white.png" HeightRequest="25"/>
+                <Label Text="Orders" FontSize="10" TextColor="White"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>
